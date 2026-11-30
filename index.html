@@ -251,6 +251,26 @@
             display: none;
         }
 
+        /* The language switch: two letters, the active one filled in gold. Wider than the icon buttons, same height. */
+        .sidebar-footer button.lang-toggle {
+            width: auto;
+            padding: 0 4px;
+            gap: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .sidebar-footer .lang-toggle .lang-opt {
+            padding: 4px 6px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            transition: all 0.2s ease;
+        }
+        .sidebar-footer .lang-toggle .lang-opt.active {
+            background: var(--accent-gold);
+            color: var(--primary-darker);
+        }
+
         .action-button {
             background: var(--accent-gold);
             color: var(--primary-darker);
@@ -752,6 +772,12 @@
         .kpi-status-indicator.red {
             background: var(--status-red);
             box-shadow: 0 0 8px var(--status-red);
+        }
+
+        .kpi-status-indicator.neutral {
+            background: var(--text-muted);
+            opacity: 0.55;
+            box-shadow: none;
         }
 
         .kpi-label {
@@ -1465,13 +1491,14 @@
                 <span class="nav-icon">⚖️</span>
                 <span class="nav-text" data-i18n="nav_compare">Compare Periods</span>
             </div>
+            <div class="nav-item" data-tab="help" onclick="switchTab(event, 'help')">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text" data-i18n="nav_help">Help &amp; Support</span>
+            </div>
 
             <div class="sidebar-footer">
                 <button id="themeToggleBtn" onclick="toggleTheme()" title="Switch to Light Theme" data-i18n-title="theme_toggle_to_light"><span id="themeToggleIcon" aria-hidden="true">☾</span></button>
-                <div class="nav-item" data-tab="help" onclick="switchTab(event, 'help')" title="Help & Support" data-i18n-title="nav_help">
-                    <span class="nav-icon" aria-hidden="true" style="font-weight:700;">?</span>
-                    <span class="nav-text" data-i18n="nav_help">Help &amp; Support</span>
-                </div>
+                <button id="langToggleBtn" class="lang-toggle" onclick="toggleLanguage()" title="Switch to Spanish (Español)" data-i18n-title="lang_toggle_title" aria-label="Switch to Spanish (Español)"><span class="lang-opt active" data-lang="en">EN</span><span class="lang-opt" data-lang="es">ES</span></button>
                 <button onclick="closeMobileSidebar(); openSettings();" title="Settings" data-i18n-title="settings_title"><span aria-hidden="true">⚙</span></button>
                 <button onclick="signOut()" title="Sign Out" data-i18n-title="sign_out"><span aria-hidden="true">⏻</span></button>
             </div>
@@ -1532,59 +1559,59 @@
                 <!-- OVERVIEW TAB -->
                 <div id="overview" class="tab-content active">
                     <div class="kpi-grid kpi-grid-bento">
-                        <div class="kpi-card kpi-card-hero" id="kpi-metric1" data-value="30.8"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total Income for the selected period, from QuickBooks' Profit &amp; Loss report.">i</span>
-                            <div class="kpi-status-indicator green" id="kpi-metric1-status"></div>
+                        <div class="kpi-card kpi-card-hero" id="kpi-metric1"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total Income for the selected period, from QuickBooks' Profit &amp; Loss report." data-i18n-tooltip="tip_01">i</span>
+                            <div class="kpi-status-indicator neutral" id="kpi-metric1-status"></div>
                             <div class="kpi-label" id="kpi-metric1-label" data-i18n="kpi_monthly_revenue">Monthly Revenue</div>
-                            <div class="kpi-value">$30.8K</div>
-                            <div class="kpi-change positive" id="kpi-metric1-change">↑ +12% vs target</div>
+                            <div class="kpi-value">—</div>
+                            <div class="kpi-change" id="kpi-metric1-change"></div>
                             <div class="kpi-period-note" id="kpi-metric1-period" style="font-size:11px;color:var(--text-muted);margin-top:3px;"></div>
                         </div>
-                        <div class="kpi-card kpi-card-hero" id="kpi-metric3" data-value="22"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Net Income ÷ Total Income, from the same P&amp;L report.">i</span>
-                            <div class="kpi-status-indicator yellow" id="kpi-metric3-status"></div>
+                        <div class="kpi-card kpi-card-hero" id="kpi-metric3"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Net Income ÷ Total Income, from the same P&amp;L report." data-i18n-tooltip="tip_02">i</span>
+                            <div class="kpi-status-indicator neutral" id="kpi-metric3-status"></div>
                             <div class="kpi-label" id="kpi-metric3-label" data-i18n="kpi_profit_margin">Net Profit Margin</div>
-                            <div class="kpi-value">22%</div>
-                            <div class="kpi-change negative" id="kpi-metric3-change">↓ -3% vs target</div>
+                            <div class="kpi-value">—</div>
+                            <div class="kpi-change" id="kpi-metric3-change"></div>
                             <div class="kpi-period-note" id="kpi-metric3-period" style="font-size:11px;color:var(--text-muted);margin-top:3px;"></div>
                         </div>
-                        <div class="kpi-card kpi-card-hero" id="kpi-metric4"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of all Bank-type account balances, from QuickBooks' Balance Sheet.">i</span>
+                        <div class="kpi-card kpi-card-hero" id="kpi-metric4"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of all Bank-type account balances, from QuickBooks' Balance Sheet." data-i18n-tooltip="tip_03">i</span>
                             <div class="kpi-status-indicator green" id="kpi-metric4-status"></div>
                             <div class="kpi-label" data-i18n="kpi_cash_balance">Cash Balance</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric4-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric9"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs also appear separately as Contract Labor Spend on Team & Operations, shown in both places on purpose. See the Cost Insights tab for the full breakdown.">i</span>
-                            <div class="kpi-status-indicator green" id="kpi-metric9-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="kpi-metric9"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs also appear separately as Contract Labor Spend on Team & Operations, shown in both places on purpose. See the Cost Insights tab for the full breakdown." data-i18n-tooltip="tip_04">i</span>
+                            <div class="kpi-status-indicator green" id="kpi-metric9-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_operating_expenses">Operating Expenses</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric9-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                             <div class="kpi-period-note" id="kpi-metric9-period" style="font-size:11px;color:var(--text-muted);margin-top:3px;"></div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric2"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="This period's billings from clients who were also billed in this same period last year — a proxy for &quot;recurring,&quot; since QuickBooks has no subscription concept.">i</span>
-                            <div class="kpi-status-indicator green" id="kpi-metric2-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="kpi-metric2"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="This period's billings from clients who were also billed in this same period last year — a proxy for &quot;recurring,&quot; since QuickBooks has no subscription concept." data-i18n-tooltip="tip_06">i</span>
+                            <div class="kpi-status-indicator green" id="kpi-metric2-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_mrr">Recurring Revenue</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric2-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric5"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="% of clients billed in the prior trailing-12-month window who were also billed in the current trailing-12-month window. A client who paused and came back still counts as retained.">i</span>
+                        <div class="kpi-card" id="kpi-metric5"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="% of clients billed in the prior trailing-12-month window who were also billed in the current trailing-12-month window. A client who paused and came back still counts as retained." data-i18n-tooltip="tip_07">i</span>
                             <div class="kpi-status-indicator green" id="kpi-metric5-status"></div>
                             <div class="kpi-label" data-i18n="kpi_client_retention">Client Retention</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric5-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric6"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of clients with a genuinely past-due balance (excludes &quot;Current&quot;/not-yet-due amounts), from QuickBooks' Aged Receivables report.">i</span>
+                        <div class="kpi-card" id="kpi-metric6"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of clients with a genuinely past-due balance (excludes &quot;Current&quot;/not-yet-due amounts), from QuickBooks' Aged Receivables report." data-i18n-tooltip="tip_08">i</span>
                             <div class="kpi-status-indicator green" id="kpi-metric6-status"></div>
                             <div class="kpi-label" data-i18n="kpi_at_risk_clients">At-Risk Clients</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric6-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric7"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Period Revenue ÷ total hours logged in QuickBooks Time, company-wide. A team average, not per-person.">i</span>
-                            <div class="kpi-status-indicator green" id="kpi-metric7-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="kpi-metric7"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Period Revenue ÷ total hours logged in QuickBooks Time, company-wide. A team average, not per-person." data-i18n-tooltip="tip_09">i</span>
+                            <div class="kpi-status-indicator green" id="kpi-metric7-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_revenue_per_hour">Revenue per Hour</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric7-change" data-i18n="kpi_connect_qbtime">Connect QuickBooks Time in Settings</div>
                         </div>
-                        <div class="kpi-card" id="kpi-metric8"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of QuickBooks customer records created during this period — a proxy for &quot;won,&quot; since there's no CRM tracking an actual close date.">i</span>
-                            <div class="kpi-status-indicator green" id="kpi-metric8-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="kpi-metric8"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of QuickBooks customer records created during this period — a proxy for &quot;won,&quot; since there's no CRM tracking an actual close date." data-i18n-tooltip="tip_10">i</span>
+                            <div class="kpi-status-indicator green" id="kpi-metric8-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_new_clients">New Clients Won</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="kpi-metric8-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
@@ -1592,7 +1619,7 @@
                     </div>
 
                     <div class="section">
-                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_revenue_trend">Revenue Trend (Last 12 Months)</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Monthly Total Income for the last 12 months, from QuickBooks' Profit &amp; Loss report.">i</span></div>
+                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_revenue_trend">Revenue Trend (Last 12 Months)</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Monthly Total Income for the last 12 months, from QuickBooks' Profit &amp; Loss report." data-i18n-tooltip="tip_11">i</span></div>
                             <div class="chart-container">
                             <canvas id="revenueChart"></canvas>
                         </div>
@@ -1608,55 +1635,55 @@
 
                     <div class="chart-grid">
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Gross Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Gross Profit ÷ Total Revenue, by month.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Gross Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Gross Profit ÷ Total Revenue, by month." data-i18n-tooltip="tip_12">i</span></div>
                             <div class="chart-container">
                                 <canvas id="grossMarginChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Operating Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Operating Income ÷ Total Revenue, by month.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Operating Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Operating Income ÷ Total Revenue, by month." data-i18n-tooltip="tip_13">i</span></div>
                             <div class="chart-container">
                                 <canvas id="operatingMarginChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Net Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Revenue, by month.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Net Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Revenue, by month." data-i18n-tooltip="tip_14">i</span></div>
                             <div class="chart-container">
                                 <canvas id="netMarginChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Revenue Growth Rate</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Month-over-month % change in Total Revenue.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Revenue Growth Rate</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Month-over-month % change in Total Revenue." data-i18n-tooltip="tip_15">i</span></div>
                             <div class="chart-container">
                                 <canvas id="revenueGrowthChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Operating Cash Flow Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Operating Cash Flow ÷ Total Revenue, by month.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Operating Cash Flow Margin</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Operating Cash Flow ÷ Total Revenue, by month." data-i18n-tooltip="tip_16">i</span></div>
                             <div class="chart-container">
                                 <canvas id="cashFlowMarginChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Return on Assets</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Assets — from the Balance Sheet and P&amp;L.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Return on Assets</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Assets — from the Balance Sheet and P&amp;L." data-i18n-tooltip="tip_17">i</span></div>
                             <div class="chart-container">
                                 <canvas id="roaChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Return on Equity</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Owner's Equity.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Return on Equity</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Net Income ÷ Total Owner's Equity." data-i18n-tooltip="tip_18">i</span></div>
                             <div class="chart-container">
                                 <canvas id="roeChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Current Ratio</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Total Current Assets ÷ Total Current Liabilities, from the Balance Sheet.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Current Ratio</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Total Current Assets ÷ Total Current Liabilities, from the Balance Sheet." data-i18n-tooltip="tip_19">i</span></div>
                             <div class="chart-container">
                                 <canvas id="currentRatioChart"></canvas>
                             </div>
                         </div>
                         <div class="section">
-                            <div class="section-title-row"><h2 class="section-title">Debt-to-Equity</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Total Liabilities ÷ Total Owner's Equity.">i</span></div>
+                            <div class="section-title-row"><h2 class="section-title">Debt-to-Equity</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Total Liabilities ÷ Total Owner's Equity." data-i18n-tooltip="tip_20">i</span></div>
                             <div class="chart-container">
                                 <canvas id="debtEquityChart"></canvas>
                             </div>
@@ -1668,14 +1695,14 @@
                 <div id="expenses" class="tab-content">
                     <div class="section">
                         <div class="kpi-grid">
-                            <div class="kpi-card" id="exp-total"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs here also appear separately as Contract Labor Spend on Team & Operations -- shown in both places on purpose, so nothing here looks like it's missing.">i</span>
-                                <div class="kpi-status-indicator green" id="exp-total-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                            <div class="kpi-card" id="exp-total"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs here also appear separately as Contract Labor Spend on Team & Operations -- shown in both places on purpose, so nothing here looks like it's missing." data-i18n-tooltip="tip_21">i</span>
+                                <div class="kpi-status-indicator green" id="exp-total-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                                 <div class="kpi-label" data-i18n="kpi_operating_expenses">Operating Expenses</div>
                                 <div class="kpi-value">—</div>
                                 <div class="kpi-change" id="exp-total-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                             </div>
-                            <div class="kpi-card" id="exp-ratio"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Operating Expenses ÷ Revenue for the selected period. How much of every dollar earned goes to running the business, including labor.">i</span>
-                                <div class="kpi-status-indicator green" id="exp-ratio-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                            <div class="kpi-card" id="exp-ratio"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Operating Expenses ÷ Revenue for the selected period. How much of every dollar earned goes to running the business, including labor." data-i18n-tooltip="tip_22">i</span>
+                                <div class="kpi-status-indicator green" id="exp-ratio-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                                 <div class="kpi-label" data-i18n="kpi_expense_ratio">Operating Expense Ratio</div>
                                 <div class="kpi-value">—</div>
                                 <div class="kpi-change" id="exp-ratio-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
@@ -1699,14 +1726,14 @@
                     </div>
 
                     <div class="section">
-                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_expense_trend">Revenue vs. Expenses (Last 12 Months)</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Revenue (gross income) and Operating Expenses per month, trailing 12 months ending at your selected period. The gap between the two lines roughly tracks profit — Revenue is not net of expenses, these are two independent numbers shown together.">i</span></div>
+                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_expense_trend">Revenue vs. Expenses (Last 12 Months)</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Revenue (gross income) and Operating Expenses per month, trailing 12 months ending at your selected period. The gap between the two lines roughly tracks profit — Revenue is not net of expenses, these are two independent numbers shown together." data-i18n-tooltip="tip_23">i</span></div>
                         <div class="chart-container">
                             <canvas id="expenseTrendChart"></canvas>
                         </div>
                     </div>
 
                     <div class="section">
-                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_expense_breakdown">Expense Breakdown by Category</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Your real QuickBooks expense accounts for the selected period, largest first. The 8 biggest are shown individually; everything else is grouped as Other so the chart stays readable.">i</span></div>
+                        <div class="section-title-row"><h2 class="section-title" data-i18n="section_expense_breakdown">Expense Breakdown by Category</h2><span class="tooltip-icon tooltip-icon-chart" data-tooltip="Your real QuickBooks expense accounts for the selected period, largest first. The 8 biggest are shown individually; everything else is grouped as Other so the chart stays readable." data-i18n-tooltip="tip_24">i</span></div>
                         <div class="chart-container">
                             <canvas id="expenseBreakdownChart"></canvas>
                         </div>
@@ -1735,25 +1762,25 @@
 
                 <div id="clients" class="tab-content">
                     <div class="kpi-grid">
-                        <div class="kpi-card" id="ci-active-clients"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of distinct clients billed anything this period, from QuickBooks' Sales by Customer report.">i</span>
-                            <div class="kpi-status-indicator green" id="ci-active-clients-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="ci-active-clients"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of distinct clients billed anything this period, from QuickBooks' Sales by Customer report." data-i18n-tooltip="tip_25">i</span>
+                            <div class="kpi-status-indicator green" id="ci-active-clients-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_active_clients">Active Clients</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ci-active-clients-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ci-avg-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total revenue this period ÷ number of active clients.">i</span>
-                            <div class="kpi-status-indicator green" id="ci-avg-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="ci-avg-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total revenue this period ÷ number of active clients." data-i18n-tooltip="tip_26">i</span>
+                            <div class="kpi-status-indicator green" id="ci-avg-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_avg_revenue_client">Avg. Revenue / Client</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ci-avg-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ci-concentration"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Combined revenue of your top 3 clients this period, as a % of total revenue.">i</span>
+                        <div class="kpi-card" id="ci-concentration"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Combined revenue of your top 3 clients this period, as a % of total revenue." data-i18n-tooltip="tip_27">i</span>
                             <div class="kpi-status-indicator green" id="ci-concentration-status"></div>
                             <div class="kpi-label" data-i18n="kpi_concentration">Top-3 Client Concentration</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ci-concentration-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ci-retention"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same trailing-12-month calculation as Client Retention on Overview.">i</span>
+                        <div class="kpi-card" id="ci-retention"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same trailing-12-month calculation as Client Retention on Overview." data-i18n-tooltip="tip_28">i</span>
                             <div class="kpi-status-indicator green" id="ci-retention-status"></div>
                             <div class="kpi-label" data-i18n="kpi_retention">Client Retention (YoY)</div>
                             <div class="kpi-value">—</div>
@@ -1764,20 +1791,20 @@
                     <div class="section">
                         <h2 class="section-title" data-i18n="section_service_revenue">Revenue by Service Line</h2>
                         <div class="kpi-grid">
-                            <div class="kpi-card" id="ci-tax-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of invoice line items whose service name contains &quot;tax&quot; (e.g. Annual Tax Preparation, Extension of Taxes) for the selected period.">i</span>
-                                <div class="kpi-status-indicator green" id="ci-tax-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                            <div class="kpi-card" id="ci-tax-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of invoice line items whose service name contains &quot;tax&quot; (e.g. Annual Tax Preparation, Extension of Taxes) for the selected period." data-i18n-tooltip="tip_29">i</span>
+                                <div class="kpi-status-indicator green" id="ci-tax-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                                 <div class="kpi-label" data-i18n="kpi_tax_revenue">Tax Revenue</div>
                                 <div class="kpi-value">—</div>
                                 <div class="kpi-change" id="ci-tax-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                             </div>
-                            <div class="kpi-card" id="ci-bookkeeping-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of invoice line items whose service name contains &quot;bookkeeping&quot; (e.g. Bookkeeping, Bookkeeping Maintenance) for the selected period.">i</span>
-                                <div class="kpi-status-indicator green" id="ci-bookkeeping-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                            <div class="kpi-card" id="ci-bookkeeping-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of invoice line items whose service name contains &quot;bookkeeping&quot; (e.g. Bookkeeping, Bookkeeping Maintenance) for the selected period." data-i18n-tooltip="tip_30">i</span>
+                                <div class="kpi-status-indicator green" id="ci-bookkeeping-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                                 <div class="kpi-label" data-i18n="kpi_bookkeeping_revenue">Bookkeeping Revenue</div>
                                 <div class="kpi-value">—</div>
                                 <div class="kpi-change" id="ci-bookkeeping-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                             </div>
-                            <div class="kpi-card" id="ci-other-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Everything else -- Advisory, Accounting/Consultation, Audit, 1099 Filings, entity/compliance filings, admin fees, and anything else that isn't Tax or Bookkeeping by name.">i</span>
-                                <div class="kpi-status-indicator green" id="ci-other-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                            <div class="kpi-card" id="ci-other-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Everything else -- Advisory, Accounting/Consultation, Audit, 1099 Filings, entity/compliance filings, admin fees, and anything else that isn't Tax or Bookkeeping by name." data-i18n-tooltip="tip_31">i</span>
+                                <div class="kpi-status-indicator green" id="ci-other-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                                 <div class="kpi-label" data-i18n="kpi_other_revenue">Other Revenue</div>
                                 <div class="kpi-value">—</div>
                                 <div class="kpi-change" id="ci-other-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
@@ -1830,26 +1857,26 @@
                 <!-- PIPELINE TAB -->
                 <div id="pipeline" class="tab-content">
                     <div class="kpi-grid">
-                        <div class="kpi-card" id="ps-new-clients"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same as New Clients Won on Overview — QuickBooks customer records created this period.">i</span>
-                            <div class="kpi-status-indicator green" id="ps-new-clients-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="ps-new-clients"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same as New Clients Won on Overview — QuickBooks customer records created this period." data-i18n-tooltip="tip_32">i</span>
+                            <div class="kpi-status-indicator green" id="ps-new-clients-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_new_clients">New Clients Won</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ps-new-clients-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ps-new-client-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="This period's billings specifically from clients who were also new this period.">i</span>
-                            <div class="kpi-status-indicator green" id="ps-new-client-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="ps-new-client-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="This period's billings specifically from clients who were also new this period." data-i18n-tooltip="tip_33">i</span>
+                            <div class="kpi-status-indicator green" id="ps-new-client-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_new_client_revenue">Revenue from New Clients</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ps-new-client-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ps-yoy-change"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="New clients this period vs. the same period last year.">i</span>
+                        <div class="kpi-card" id="ps-yoy-change"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="New clients this period vs. the same period last year." data-i18n-tooltip="tip_34">i</span>
                             <div class="kpi-status-indicator green" id="ps-yoy-change-status"></div>
                             <div class="kpi-label" data-i18n="kpi_yoy_change">New Clients vs. Last Year</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ps-yoy-change-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="ps-ytd"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="New clients from Jan 1 through today, independent of whatever period is selected above.">i</span>
-                            <div class="kpi-status-indicator green" id="ps-ytd-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="ps-ytd"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="New clients from Jan 1 through today, independent of whatever period is selected above." data-i18n-tooltip="tip_35">i</span>
+                            <div class="kpi-status-indicator green" id="ps-ytd-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_new_clients_ytd">New Clients YTD</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="ps-ytd-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
@@ -1880,26 +1907,26 @@
                 <!-- TEAM TAB -->
                 <div id="team" class="tab-content">
                     <div class="kpi-grid">
-                        <div class="kpi-card" id="to-team-size"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of distinct people who logged any hours in QuickBooks Time this period — not a fixed headcount, so it can shift period to period.">i</span>
-                            <div class="kpi-status-indicator green" id="to-team-size-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="to-team-size"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Count of distinct people who logged any hours in QuickBooks Time this period — not a fixed headcount, so it can shift period to period." data-i18n-tooltip="tip_36">i</span>
+                            <div class="kpi-status-indicator green" id="to-team-size-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_team_size">Team Size</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-team-size-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="to-revenue-per-member"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Period Revenue ÷ Team Size. A team-wide average, not a per-person measurement — see the roster table below for real per-person revenue.">i</span>
-                            <div class="kpi-status-indicator green" id="to-revenue-per-member-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="to-revenue-per-member"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Period Revenue ÷ Team Size. A team-wide average, not a per-person measurement — see the roster table below for real per-person revenue." data-i18n-tooltip="tip_37">i</span>
+                            <div class="kpi-status-indicator green" id="to-revenue-per-member-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_rev_per_employee">Revenue/Team Member</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-revenue-per-member-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="to-contract-labor"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every QuickBooks account classified as a labor cost (Contract Labor, Cost of Labor, Wages, Subcontractors, etc). Payroll Taxes is deliberately excluded.">i</span>
-                            <div class="kpi-status-indicator green" id="to-contract-labor-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="to-contract-labor"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Sum of every QuickBooks account classified as a labor cost (Contract Labor, Cost of Labor, Wages, Subcontractors, etc). Payroll Taxes is deliberately excluded." data-i18n-tooltip="tip_38">i</span>
+                            <div class="kpi-status-indicator green" id="to-contract-labor-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_contract_labor">Contract Labor Spend</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-contract-labor-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
                         </div>
-                        <div class="kpi-card" id="to-total-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same Total Income figure as Period Revenue, from QuickBooks' P&amp;L.">i</span>
-                            <div class="kpi-status-indicator green" id="to-total-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="to-total-revenue"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Same Total Income figure as Period Revenue, from QuickBooks' P&amp;L." data-i18n-tooltip="tip_39">i</span>
+                            <div class="kpi-status-indicator green" id="to-total-revenue-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_period_revenue">Period Revenue</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-total-revenue-change" data-i18n="kpi_connect_qbo">Connect QuickBooks in Settings</div>
@@ -1907,19 +1934,19 @@
                     </div>
 
                     <div class="kpi-grid" style="margin-top: 16px;">
-                        <div class="kpi-card" id="to-total-hours"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total hours logged in QuickBooks Time by everyone, this period.">i</span>
+                        <div class="kpi-card" id="to-total-hours"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Total hours logged in QuickBooks Time by everyone, this period." data-i18n-tooltip="tip_40">i</span>
                             <div class="kpi-status-indicator green" id="to-total-hours-status"></div>
                             <div class="kpi-label" data-i18n="kpi_total_hours">Total Team Hours</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-total-hours-change" data-i18n="kpi_connect_qbtime">Connect QuickBooks Time in Settings</div>
                         </div>
-                        <div class="kpi-card" id="to-cost-per-hour"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Contract Labor Spend ÷ Total Hours.">i</span>
-                            <div class="kpi-status-indicator green" id="to-cost-per-hour-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green."></div>
+                        <div class="kpi-card" id="to-cost-per-hour"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Contract Labor Spend ÷ Total Hours." data-i18n-tooltip="tip_41">i</span>
+                            <div class="kpi-status-indicator green" id="to-cost-per-hour-status" data-tooltip="This one is informational only — it's not currently being measured against a target, so it always shows green." data-i18n-tooltip="tip_05"></div>
                             <div class="kpi-label" data-i18n="kpi_cost_per_hour">Effective Cost/Hour</div>
                             <div class="kpi-value">—</div>
                             <div class="kpi-change" id="to-cost-per-hour-change" data-i18n="kpi_connect_qbtime">Connect QuickBooks Time in Settings</div>
                         </div>
-                        <div class="kpi-card" id="to-billable-pct"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Hours logged against a real client ÷ total hours logged — measures time on client work, not hourly billing (most work here is flat-fee, not billed by the hour). Internal/admin work (anything WFS/Wealthspring-tagged) is excluded from the numerator.">i</span>
+                        <div class="kpi-card" id="to-billable-pct"><span class="tooltip-icon tooltip-icon-kpi" data-tooltip="Hours logged against a real client ÷ total hours logged — measures time on client work, not hourly billing (most work here is flat-fee, not billed by the hour). Internal/admin work (anything WFS/Wealthspring-tagged) is excluded from the numerator." data-i18n-tooltip="tip_42">i</span>
                             <div class="kpi-status-indicator green" id="to-billable-pct-status"></div>
                             <div class="kpi-label" data-i18n="kpi_billable_pct">Client Hours %</div>
                             <div class="kpi-value">—</div>
@@ -2094,6 +2121,7 @@
                                 <p>The small colored dot on most cards shows how that number compares to a target: green is on track, yellow is a bit behind, red is well behind.</p>
                                 <p>Hover (or tap, on mobile) the dot to see exactly why it's that color, with the real numbers behind it. Hover the small "i" icon on a card or chart to see how that number is calculated.</p>
                                 <p>Some cards are informational only and always show green — they're not being measured against any target.</p>
+                                <p><strong>Grey</strong> means that number is not being compared with a goal. Goals are monthly, so they are compared only for a single <strong>completed</strong> month: the month in progress, a quarter, a year or a custom range stays grey, with the reason written under the number. The dashboard opens on the last completed month for that reason.</p>
                             </div>
                         </div>
 
@@ -2102,6 +2130,7 @@
                             <div class="help-topic-body" data-i18n-html="help_howto_settings_body">
                                 <p>Open Settings (the gear icon, bottom of the sidebar) to show or hide individual cards per tab, show or hide entire tabs, set your own performance targets, switch light/dark theme, and change language.</p>
                                 <p>Each section in Settings can be expanded or collapsed by clicking its title — click the arrow to open just the section you need.</p>
+                                <p>The <strong>EN | ES</strong> switch in the bottom row of the sidebar changes the language in one click, and the dashboard remembers your choice.</p>
                             </div>
                         </div>
                     </div>
@@ -2510,6 +2539,84 @@
                 theme_toggle_to_dark: "Switch to Dark Theme",
 
                 title_overview: "Executive Dashboard",
+                tip_01: "Total Income for the selected period, from QuickBooks' Profit & Loss report.",
+                tip_02: "Net Income ÷ Total Income, from the same P&L report.",
+                tip_03: "Sum of all Bank-type account balances, from QuickBooks' Balance Sheet.",
+                tip_04: "Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs also appear separately as Contract Labor Spend on Team & Operations, shown in both places on purpose. See the Cost Insights tab for the full breakdown.",
+                tip_05: "This one is informational only — it's not currently being measured against a target, so it always shows green.",
+                tip_06: "This period's billings from clients who were also billed in this same period last year — a proxy for \"recurring,\" since QuickBooks has no subscription concept.",
+                tip_07: "% of clients billed in the prior trailing-12-month window who were also billed in the current trailing-12-month window. A client who paused and came back still counts as retained.",
+                tip_08: "Count of clients with a genuinely past-due balance (excludes \"Current\"/not-yet-due amounts), from QuickBooks' Aged Receivables report.",
+                tip_09: "Period Revenue ÷ total hours logged in QuickBooks Time, company-wide. A team average, not per-person.",
+                tip_10: "Count of QuickBooks customer records created during this period — a proxy for \"won,\" since there's no CRM tracking an actual close date.",
+                tip_11: "Monthly Total Income for the last 12 months, from QuickBooks' Profit & Loss report.",
+                tip_12: "Gross Profit ÷ Total Revenue, by month.",
+                tip_13: "Operating Income ÷ Total Revenue, by month.",
+                tip_14: "Net Income ÷ Total Revenue, by month.",
+                tip_15: "Month-over-month % change in Total Revenue.",
+                tip_16: "Operating Cash Flow ÷ Total Revenue, by month.",
+                tip_17: "Net Income ÷ Total Assets — from the Balance Sheet and P&L.",
+                tip_18: "Net Income ÷ Total Owner's Equity.",
+                tip_19: "Total Current Assets ÷ Total Current Liabilities, from the Balance Sheet.",
+                tip_20: "Total Liabilities ÷ Total Owner's Equity.",
+                tip_21: "Sum of every real cost on your P&L for the selected period -- Expenses, Cost of Goods Sold (including labor), and Other Expenses. Labor costs here also appear separately as Contract Labor Spend on Team & Operations -- shown in both places on purpose, so nothing here looks like it's missing.",
+                tip_22: "Operating Expenses ÷ Revenue for the selected period. How much of every dollar earned goes to running the business, including labor.",
+                tip_23: "Revenue (gross income) and Operating Expenses per month, trailing 12 months ending at your selected period. The gap between the two lines roughly tracks profit — Revenue is not net of expenses, these are two independent numbers shown together.",
+                tip_24: "Your real QuickBooks expense accounts for the selected period, largest first. The 8 biggest are shown individually; everything else is grouped as Other so the chart stays readable.",
+                tip_25: "Count of distinct clients billed anything this period, from QuickBooks' Sales by Customer report.",
+                tip_26: "Total revenue this period ÷ number of active clients.",
+                tip_27: "Combined revenue of your top 3 clients this period, as a % of total revenue.",
+                tip_28: "Same trailing-12-month calculation as Client Retention on Overview.",
+                tip_29: "Sum of invoice line items whose service name contains \"tax\" (e.g. Annual Tax Preparation, Extension of Taxes) for the selected period.",
+                tip_30: "Sum of invoice line items whose service name contains \"bookkeeping\" (e.g. Bookkeeping, Bookkeeping Maintenance) for the selected period.",
+                tip_31: "Everything else -- Advisory, Accounting/Consultation, Audit, 1099 Filings, entity/compliance filings, admin fees, and anything else that isn't Tax or Bookkeeping by name.",
+                tip_32: "Same as New Clients Won on Overview — QuickBooks customer records created this period.",
+                tip_33: "This period's billings specifically from clients who were also new this period.",
+                tip_34: "New clients this period vs. the same period last year.",
+                tip_35: "New clients from Jan 1 through today, independent of whatever period is selected above.",
+                tip_36: "Count of distinct people who logged any hours in QuickBooks Time this period — not a fixed headcount, so it can shift period to period.",
+                tip_37: "Period Revenue ÷ Team Size. A team-wide average, not a per-person measurement — see the roster table below for real per-person revenue.",
+                tip_38: "Sum of every QuickBooks account classified as a labor cost (Contract Labor, Cost of Labor, Wages, Subcontractors, etc). Payroll Taxes is deliberately excluded.",
+                tip_39: "Same Total Income figure as Period Revenue, from QuickBooks' P&L.",
+                tip_40: "Total hours logged in QuickBooks Time by everyone, this period.",
+                tip_41: "Contract Labor Spend ÷ Total Hours.",
+                tip_42: "Hours logged against a real client ÷ total hours logged — measures time on client work, not hourly billing (most work here is flat-fee, not billed by the hour). Internal/admin work (anything WFS/Wealthspring-tagged) is excluded from the numerator.",
+                st_grey_progress: "Grey: this month is still in progress, so it is not compared with the monthly goal yet.",
+                st_grey_monthly: "Grey: goals are monthly, so they are compared only for a single completed month.",
+                st_goal_green: "🟢 Green: {value} is at or above your {target} target.",
+                st_goal_yellow: "🟡 Yellow: {value} is below your {target} target, but within 10%.",
+                st_goal_red: "🔴 Red: {value} is more than 10% below your {target} target.",
+                st_cash_green: "🟢 Green: {value} is at or above your {target} reserve target.",
+                st_cash_yellow: "🟡 Yellow: {value} is below your {target} reserve target, but within 30%.",
+                st_cash_red: "🔴 Red: {value} is more than 30% below your {target} reserve target.",
+                st_cash_accounts: "Accounts:",
+                st_cash_vs: "vs. {target} reserve target",
+                st_risk_note_some: "Have an overdue balance (alert at {threshold})",
+                st_risk_note_none: "None right now",
+                st_risk_green: "🟢 Green: no clients with an overdue balance right now.",
+                st_risk_yellow: "🟡 Yellow: {count} client(s) overdue, below your alert threshold of {threshold}.",
+                st_risk_red: "🔴 Red: {count} client(s) overdue, at or above your alert threshold of {threshold}.",
+                st_yoy_up: "🟢 Green: new clients this period are up {pct}% vs. the same period last year.",
+                st_yoy_down: "🔴 Red: new clients this period are down {pct}% vs. the same period last year.",
+                st_yoy_note: "vs. {n} same period last year",
+                st_yoy_none: "No clients added in this period last year to compare",
+                st_conc_note: "Top 3 clients' share of revenue (alert above {target}%)",
+                st_conc_green: "🟢 Green: your top 3 clients are {pct}% of revenue, well under your {target}% alert level.",
+                st_conc_yellow: "🟡 Yellow: your top 3 clients are {pct}% of revenue, approaching your {target}% alert level.",
+                st_conc_red: "🔴 Red: your top 3 clients are {pct}% of revenue, at or above your {target}% alert level -- a real concentration risk.",
+                st_conc_norev: "No revenue this period",
+                st_ret_note: "trailing 12 months (target {target}%)",
+                st_ret_green: "🟢 Green: {pct}% retention is at or above your {target}% target.",
+                st_ret_yellow: "🟡 Yellow: {pct}% retention is below your {target}% target, but within 15 points.",
+                st_ret_red: "🔴 Red: {pct}% retention is more than 15 points below your {target}% target.",
+                st_ret_none: "No prior-year data to compare",
+                subtitle_for: "for {name}",
+                lang_toggle_title: "Switch to Spanish (Español)",
+                label_month_in_progress: "Month in progress",
+                st_hours_green: "🟢 Green: {pct}% client hours is at or above your {target}% target.",
+                st_hours_yellow: "🟡 Yellow: {pct}% client hours is below your {target}% target, but within 20 points.",
+                st_hours_red: "🔴 Red: {pct}% client hours is more than 20 points below your {target}% target.",
+                st_hours_note: "{billable} of {total} hrs (target {target}%)",
                 title_financial: "Financial Performance",
                 title_expenses: "Cost Insights",
                 title_clients: "Client Intelligence",
@@ -2664,8 +2771,8 @@
                 help_howto_tabs_body: `<p><strong>Overview</strong> — the executive summary: revenue, margin, cash, retention, and a 12-month trend chart.</p><p><strong>Financial Performance</strong> — margin and ratio trends over time, always shown as a rolling trend rather than one period.</p><p><strong>Team &amp; Operations</strong> — hours, client hours %, and per-person client revenue.</p><p><strong>Client Intelligence</strong> — your client list, revenue concentration, retention, at-risk balances, and the Tax vs. Bookkeeping revenue split.</p><p><strong>Pipeline &amp; Sales</strong> — new clients won, based on when they were added in QuickBooks.</p><p><strong>Cost Insights</strong> — operating expenses by category, the biggest movers this period, and Revenue vs. Expenses over time.</p><p><strong>Compare Periods</strong> — pick two periods and see key metrics side by side.</p><p>Some tabs may be hidden on your view — see "Customizing your view" below.</p>`,
                 help_howto_period_body: `<p>The controls at the top of the screen set which period most of the dashboard shows: Month, Quarter, Year, or Custom Range (pick any two dates).</p><p>Changing a dropdown or typing a date doesn't update anything by itself — nothing refreshes until you click the search (🔍) button. This is deliberate, so a half-finished selection never sends a request before you're ready.</p><p>A few cards (Cash Balance, At-Risk Clients) always show right now, regardless of the period selected — see "Cash Balance or At-Risk Clients don't change" below.</p>`,
                 help_howto_compare_body: `<p>The Compare Periods tab lets you set up Period A and Period B independently — each can be its own Month, Quarter, Year, or Custom Range.</p><p>Nothing compares automatically. Set both periods, then click "Compare" to see the results table, with the dollar and percentage change between them.</p><p>If either period has expense data, a second table below shows every expense category that changed between the two periods, biggest change first.</p><p>Cash Balance and At-Risk Clients aren't included here, since both always reflect right now rather than a specific period, so comparing them wouldn't mean anything.</p>`,
-                help_howto_colors_body: `<p>The small colored dot on most cards shows how that number compares to a target: green is on track, yellow is a bit behind, red is well behind.</p><p>Hover (or tap, on mobile) the dot to see exactly why it's that color, with the real numbers behind it. Hover the small "i" icon on a card or chart to see how that number is calculated.</p><p>Some cards are informational only and always show green — they're not being measured against any target.</p>`,
-                help_howto_settings_body: `<p>Open Settings (the gear icon, bottom of the sidebar) to show or hide individual cards per tab, show or hide entire tabs, set your own performance targets, switch light/dark theme, and change language.</p><p>Each section in Settings can be expanded or collapsed by clicking its title — click the arrow to open just the section you need.</p>`,
+                help_howto_colors_body: `<p>The small colored dot on most cards shows how that number compares to a target: green is on track, yellow is a bit behind, red is well behind.</p><p>Hover (or tap, on mobile) the dot to see exactly why it's that color, with the real numbers behind it. Hover the small "i" icon on a card or chart to see how that number is calculated.</p><p>Some cards are informational only and always show green — they're not being measured against any target.</p><p><strong>Grey</strong> means that number is not being compared with a goal. Goals are monthly, so they are compared only for a single <strong>completed</strong> month: the month in progress, a quarter, a year or a custom range stays grey, with the reason written under the number. The dashboard opens on the last completed month for that reason.</p>`,
+                help_howto_settings_body: `<p>Open Settings (the gear icon, bottom of the sidebar) to show or hide individual cards per tab, show or hide entire tabs, set your own performance targets, switch light/dark theme, and change language.</p><p>Each section in Settings can be expanded or collapsed by clicking its title — click the arrow to open just the section you need.</p><p>The <strong>EN | ES</strong> switch in the bottom row of the sidebar changes the language in one click, and the dashboard remembers your choice.</p>`,
                 help_ts_blank_body: `<p>This means there's genuinely no data to show for that card and period — not an error being hidden. Common reasons: QuickBooks (or QuickBooks Time) isn't connected yet, the selected period has no activity, or that specific data hasn't loaded yet.</p><p>Check Settings → Integrations to confirm QuickBooks shows as connected. If it should be connected and isn't, see "I got signed out" below — an expired QuickBooks connection is the most common cause.</p>`,
                 help_ts_notab_body: `<p>Tabs can be individually hidden. Open Settings → Tab Visibility and check that the tab you're looking for is toggled on.</p>`,
                 help_ts_revenue_attr_body: `<p><strong>This is not anyone's pay or salary.</strong> The "Est. Client Revenue" figure on the Team Roster is an estimate of which clients' billing traces back to that person's logged hours — useful for seeing where client revenue comes from, but it has nothing to do with compensation. Actual pay is handled entirely separately from this dashboard.</p>`,
@@ -2719,6 +2826,84 @@
                 theme_toggle_to_dark: "Cambiar a Tema Oscuro",
 
                 title_overview: "Panel Ejecutivo",
+                tip_01: "Ingresos totales del período seleccionado, según el Estado de Resultados de QuickBooks.",
+                tip_02: "Utilidad neta ÷ ingresos totales, del mismo Estado de Resultados.",
+                tip_03: "Suma de los saldos de todas las cuentas de tipo Banco, según el Balance General de QuickBooks.",
+                tip_04: "Suma de todos los costos reales de su Estado de Resultados en el período seleccionado: Gastos, Costo de Ventas (incluida la mano de obra) y Otros Gastos. Los costos de mano de obra también aparecen por separado como Gasto en Mano de Obra Contratada en Equipo y Operaciones, y se muestran en ambos lugares a propósito. Vea la pestaña Información de Costos para el desglose completo.",
+                tip_05: "Este indicador es solo informativo: no se mide contra una meta, por lo que siempre aparece en verde.",
+                tip_06: "Facturación de este período de clientes que también fueron facturados en este mismo período el año pasado: un indicador de ingresos “recurrentes”, ya que QuickBooks no tiene el concepto de suscripción.",
+                tip_07: "% de los clientes facturados en la ventana anterior de 12 meses que también fueron facturados en la ventana actual de 12 meses. Un cliente que hizo una pausa y regresó cuenta como retenido.",
+                tip_08: "Cantidad de clientes con un saldo realmente vencido (excluye los montos “Corrientes” o aún no vencidos), según el reporte de Cuentas por Cobrar por Antigüedad de QuickBooks.",
+                tip_09: "Ingresos del período ÷ horas totales registradas en QuickBooks Time, de toda la empresa. Un promedio del equipo, no por persona.",
+                tip_10: "Cantidad de registros de clientes creados en QuickBooks durante este período: un indicador de clientes “ganados”, ya que ningún CRM registra la fecha real de cierre.",
+                tip_11: "Ingresos totales mensuales de los últimos 12 meses, según el Estado de Resultados de QuickBooks.",
+                tip_12: "Utilidad bruta ÷ ingresos totales, por mes.",
+                tip_13: "Utilidad operativa ÷ ingresos totales, por mes.",
+                tip_14: "Utilidad neta ÷ ingresos totales, por mes.",
+                tip_15: "Cambio porcentual mensual en los ingresos totales.",
+                tip_16: "Flujo de caja operativo ÷ ingresos totales, por mes.",
+                tip_17: "Utilidad neta ÷ activos totales, según el Balance General y el Estado de Resultados.",
+                tip_18: "Utilidad neta ÷ capital total del propietario.",
+                tip_19: "Activos corrientes totales ÷ pasivos corrientes totales, según el Balance General.",
+                tip_20: "Pasivos totales ÷ capital total del propietario.",
+                tip_21: "Suma de todos los costos reales de su Estado de Resultados en el período seleccionado: Gastos, Costo de Ventas (incluida la mano de obra) y Otros Gastos. Los costos de mano de obra aquí también aparecen por separado como Gasto en Mano de Obra Contratada en Equipo y Operaciones; se muestran en ambos lugares a propósito, para que nada aquí parezca faltar.",
+                tip_22: "Gastos operativos ÷ ingresos del período seleccionado. Cuánto de cada dólar ganado se destina a operar el negocio, incluida la mano de obra.",
+                tip_23: "Ingresos (ingreso bruto) y gastos operativos por mes, de los últimos 12 meses que terminan en el período seleccionado. La diferencia entre las dos líneas sigue aproximadamente la utilidad; los ingresos no están netos de gastos, son dos cifras independientes mostradas juntas.",
+                tip_24: "Sus cuentas reales de gastos de QuickBooks en el período seleccionado, de mayor a menor. Las 8 más grandes se muestran por separado; todo lo demás se agrupa como Otros para que la gráfica siga siendo legible.",
+                tip_25: "Cantidad de clientes distintos a los que se facturó algo en este período, según el reporte de Ventas por Cliente de QuickBooks.",
+                tip_26: "Ingresos totales de este período ÷ número de clientes activos.",
+                tip_27: "Ingresos combinados de sus 3 principales clientes en este período, como % de los ingresos totales.",
+                tip_28: "El mismo cálculo de 12 meses que Retención de Clientes en Resumen.",
+                tip_29: "Suma de las líneas de factura cuyo nombre de servicio contiene “tax” (por ejemplo, Annual Tax Preparation, Extension of Taxes) en el período seleccionado.",
+                tip_30: "Suma de las líneas de factura cuyo nombre de servicio contiene “bookkeeping” (por ejemplo, Bookkeeping, Bookkeeping Maintenance) en el período seleccionado.",
+                tip_31: "Todo lo demás: asesoría (Advisory), contabilidad y consultoría, auditoría, declaraciones 1099, trámites de entidades y cumplimiento, cargos administrativos, y cualquier otro servicio que no sea de impuestos ni de contabilidad por su nombre.",
+                tip_32: "Igual que Clientes Nuevos Ganados en Resumen: registros de clientes creados en QuickBooks en este período.",
+                tip_33: "Facturación de este período específicamente de clientes que también fueron nuevos en este período.",
+                tip_34: "Clientes nuevos de este período frente al mismo período del año pasado.",
+                tip_35: "Clientes nuevos desde el 1 de enero hasta hoy, sin importar el período seleccionado arriba.",
+                tip_36: "Cantidad de personas distintas que registraron horas en QuickBooks Time en este período; no es una plantilla fija, así que puede cambiar de un período a otro.",
+                tip_37: "Ingresos del período ÷ tamaño del equipo. Un promedio de todo el equipo, no una medición por persona; vea la tabla del equipo más abajo para los ingresos reales por persona.",
+                tip_38: "Suma de todas las cuentas de QuickBooks clasificadas como costo de mano de obra (Contract Labor, Cost of Labor, Wages, Subcontractors, etc.). Los impuestos de nómina (Payroll Taxes) se excluyen a propósito.",
+                tip_39: "La misma cifra de Ingresos Totales que Ingresos del Período, del Estado de Resultados de QuickBooks.",
+                tip_40: "Horas totales registradas en QuickBooks Time por todas las personas en este período.",
+                tip_41: "Gasto en mano de obra contratada ÷ horas totales.",
+                tip_42: "Horas registradas con un cliente real ÷ horas totales registradas: mide el tiempo en trabajo de clientes, no la facturación por hora (la mayoría del trabajo aquí es tarifa fija, no por hora). El trabajo interno o administrativo (todo lo etiquetado WFS/Wealthspring) se excluye del numerador.",
+                st_grey_progress: "Gris: este mes sigue en curso, por lo que todavía no se compara con la meta mensual.",
+                st_grey_monthly: "Gris: las metas son mensuales, por lo que solo se comparan en un único mes completado.",
+                st_goal_green: "🟢 Verde: {value} está en o por encima de su meta de {target}.",
+                st_goal_yellow: "🟡 Amarillo: {value} está por debajo de su meta de {target}, pero dentro del 10%.",
+                st_goal_red: "🔴 Rojo: {value} está más de un 10% por debajo de su meta de {target}.",
+                st_cash_green: "🟢 Verde: {value} está en o por encima de su meta de reserva de {target}.",
+                st_cash_yellow: "🟡 Amarillo: {value} está por debajo de su meta de reserva de {target}, pero dentro del 30%.",
+                st_cash_red: "🔴 Rojo: {value} está más de un 30% por debajo de su meta de reserva de {target}.",
+                st_cash_accounts: "Cuentas:",
+                st_cash_vs: "vs. meta de reserva de {target}",
+                st_risk_note_some: "Tienen un saldo vencido (alerta en {threshold})",
+                st_risk_note_none: "Ninguno por ahora",
+                st_risk_green: "🟢 Verde: ningún cliente con saldo vencido por ahora.",
+                st_risk_yellow: "🟡 Amarillo: {count} cliente(s) con saldo vencido, por debajo de su umbral de alerta de {threshold}.",
+                st_risk_red: "🔴 Rojo: {count} cliente(s) con saldo vencido, en o por encima de su umbral de alerta de {threshold}.",
+                st_yoy_up: "🟢 Verde: los clientes nuevos de este período aumentaron {pct}% frente al mismo período del año pasado.",
+                st_yoy_down: "🔴 Rojo: los clientes nuevos de este período bajaron {pct}% frente al mismo período del año pasado.",
+                st_yoy_note: "vs. {n} en el mismo período del año pasado",
+                st_yoy_none: "No se agregaron clientes en este período del año pasado para comparar",
+                st_conc_note: "Participación de los 3 principales clientes en los ingresos (alerta por encima de {target}%)",
+                st_conc_green: "🟢 Verde: sus 3 principales clientes son el {pct}% de los ingresos, muy por debajo de su nivel de alerta de {target}%.",
+                st_conc_yellow: "🟡 Amarillo: sus 3 principales clientes son el {pct}% de los ingresos, cerca de su nivel de alerta de {target}%.",
+                st_conc_red: "🔴 Rojo: sus 3 principales clientes son el {pct}% de los ingresos, en o por encima de su nivel de alerta de {target}%: un riesgo real de concentración.",
+                st_conc_norev: "Sin ingresos en este período",
+                st_ret_note: "últimos 12 meses (meta {target}%)",
+                st_ret_green: "🟢 Verde: la retención de {pct}% está en o por encima de su meta de {target}%.",
+                st_ret_yellow: "🟡 Amarillo: la retención de {pct}% está por debajo de su meta de {target}%, pero dentro de 15 puntos.",
+                st_ret_red: "🔴 Rojo: la retención de {pct}% está más de 15 puntos por debajo de su meta de {target}%.",
+                st_ret_none: "Sin datos del año anterior para comparar",
+                subtitle_for: "para {name}",
+                lang_toggle_title: "Cambiar a inglés (English)",
+                label_month_in_progress: "Mes en curso",
+                st_hours_green: "🟢 Verde: {pct}% de horas con clientes está en o por encima de su meta de {target}%.",
+                st_hours_yellow: "🟡 Amarillo: {pct}% de horas con clientes está por debajo de su meta de {target}%, pero dentro de 20 puntos.",
+                st_hours_red: "🔴 Rojo: {pct}% de horas con clientes está más de 20 puntos por debajo de su meta de {target}%.",
+                st_hours_note: "{billable} de {total} h (meta {target}%)",
                 title_financial: "Desempeño Financiero",
                 title_expenses: "Información de Costos",
                 title_clients: "Inteligencia de Clientes",
@@ -2874,8 +3059,8 @@
                 help_howto_tabs_body: `<p><strong>Panel Ejecutivo</strong> — el resumen general: ingresos, margen, caja, retención y una gráfica de tendencia de 12 meses.</p><p><strong>Desempeño Financiero</strong> — tendencias de margen y razones financieras a lo largo del tiempo, siempre mostradas como una tendencia continua en vez de un solo período.</p><p><strong>Equipo y Operaciones</strong> — horas, % de horas de cliente, e ingresos de cliente por persona.</p><p><strong>Inteligencia de Clientes</strong> — su lista de clientes, concentración de ingresos, retención, saldos en riesgo y la división de ingresos entre Impuestos y Contabilidad.</p><p><strong>Canal y Ventas</strong> — nuevos clientes obtenidos, según cuándo se agregaron en QuickBooks.</p><p><strong>Información de Costos</strong> — gastos operativos por categoría, los mayores cambios este período, e Ingresos vs. Gastos a lo largo del tiempo.</p><p><strong>Comparar Períodos</strong> — elija dos períodos y vea las métricas clave lado a lado.</p><p>Algunas pestañas pueden estar ocultas en su vista — vea "Personalizar su vista" más abajo.</p>`,
                 help_howto_period_body: `<p>Los controles en la parte superior de la pantalla determinan qué período muestra la mayor parte del panel: Mes, Trimestre, Año, o Rango Personalizado (elija dos fechas cualesquiera).</p><p>Cambiar un menú desplegable o escribir una fecha no actualiza nada por sí solo — nada se actualiza hasta que haga clic en el botón de búsqueda (🔍). Esto es intencional, para que una selección a medio terminar nunca envíe una solicitud antes de que esté listo.</p><p>Algunas tarjetas (Saldo de Caja, Clientes en Riesgo) siempre muestran el momento actual, sin importar el período seleccionado — vea "El Saldo de Caja o los Clientes en Riesgo no cambian" más abajo.</p>`,
                 help_howto_compare_body: `<p>La pestaña Comparar Períodos le permite configurar el Período A y el Período B de forma independiente — cada uno puede ser su propio Mes, Trimestre, Año, o Rango Personalizado.</p><p>Nada se compara automáticamente. Configure ambos períodos y luego haga clic en "Comparar" para ver la tabla de resultados, con el cambio en dólares y porcentaje entre ellos.</p><p>Si alguno de los períodos tiene datos de gastos, una segunda tabla debajo muestra cada categoría de gastos que cambió entre los dos períodos, con el mayor cambio primero.</p><p>El Saldo de Caja y los Clientes en Riesgo no se incluyen aquí, ya que ambos siempre reflejan el momento actual en vez de un período específico, por lo que compararlos no tendría sentido.</p>`,
-                help_howto_colors_body: `<p>El pequeño punto de color en la mayoría de las tarjetas muestra cómo se compara ese número con una meta: verde va bien, amarillo va un poco atrasado, rojo va bastante atrasado.</p><p>Pase el cursor (o toque, en móvil) sobre el punto para ver exactamente por qué tiene ese color, con los números reales detrás. Pase el cursor sobre el pequeño ícono "i" en una tarjeta o gráfica para ver cómo se calcula ese número.</p><p>Algunas tarjetas son solo informativas y siempre muestran verde — no se están midiendo contra ninguna meta.</p>`,
-                help_howto_settings_body: `<p>Abra Configuración (el ícono de engranaje, en la parte inferior de la barra lateral) para mostrar u ocultar tarjetas individuales por pestaña, mostrar u ocultar pestañas completas, establecer sus propias metas de desempeño, cambiar entre tema claro/oscuro, y cambiar el idioma.</p><p>Cada sección en Configuración se puede expandir o contraer haciendo clic en su título — haga clic en la flecha para abrir solo la sección que necesita.</p>`,
+                help_howto_colors_body: `<p>El pequeño punto de color en la mayoría de las tarjetas muestra cómo se compara ese número con una meta: verde va bien, amarillo va un poco atrasado, rojo va bastante atrasado.</p><p>Pase el cursor (o toque, en móvil) sobre el punto para ver exactamente por qué tiene ese color, con los números reales detrás. Pase el cursor sobre el pequeño ícono "i" en una tarjeta o gráfica para ver cómo se calcula ese número.</p><p>Algunas tarjetas son solo informativas y siempre muestran verde — no se están midiendo contra ninguna meta.</p><p><strong>Gris</strong> significa que ese número no se compara con una meta. Las metas son mensuales, así que solo se comparan en un único mes <strong>completado</strong>: el mes en curso, un trimestre, un año o un rango personalizado se queda en gris, con el motivo escrito debajo del número. Por eso el panel abre en el último mes completado.</p>`,
+                help_howto_settings_body: `<p>Abra Configuración (el ícono de engranaje, en la parte inferior de la barra lateral) para mostrar u ocultar tarjetas individuales por pestaña, mostrar u ocultar pestañas completas, establecer sus propias metas de desempeño, cambiar entre tema claro/oscuro, y cambiar el idioma.</p><p>Cada sección en Configuración se puede expandir o contraer haciendo clic en su título — haga clic en la flecha para abrir solo la sección que necesita.</p><p>El interruptor <strong>EN | ES</strong> en la fila inferior de la barra lateral cambia el idioma con un clic, y el panel recuerda su elección.</p>`,
                 help_ts_blank_body: `<p>Esto significa que genuinamente no hay datos para mostrar en esa tarjeta y período — no es un error que se está ocultando. Razones comunes: QuickBooks (o QuickBooks Time) aún no está conectado, el período seleccionado no tuvo actividad, o esos datos específicos aún no han cargado.</p><p>Verifique en Configuración → Integraciones que QuickBooks aparezca como conectado. Si debería estar conectado y no lo está, vea "Se cerró mi sesión inesperadamente" más abajo — una conexión de QuickBooks vencida es la causa más común.</p>`,
                 help_ts_notab_body: `<p>Las pestañas se pueden ocultar individualmente. Abra Configuración → Visibilidad de Pestañas y verifique que la pestaña que busca esté activada.</p>`,
                 help_ts_revenue_attr_body: `<p><strong>Esto no es el sueldo ni el pago de nadie.</strong> La cifra de "Ingresos de Clientes Estimados" en la Lista del Equipo es una estimación de qué facturación de clientes se atribuye a las horas registradas de esa persona — útil para ver de dónde provienen los ingresos de clientes, pero no tiene nada que ver con la compensación. El pago real se maneja completamente aparte de este panel.</p>`,
@@ -3050,6 +3235,18 @@
          * was wired up for real; the chart used to be entirely hardcoded
          * demo data, never connected to anything).
          */
+        // Only the most recent request for a given part of the page may update it. Without this, changing
+        // the month quickly could let a slow EARLIER answer arrive last and overwrite the newer one (for
+        // example the trend chart ending at the wrong month while another month is selected).
+        const latestRequestIds = {};
+        function startRequest(key) {
+            latestRequestIds[key] = (latestRequestIds[key] || 0) + 1;
+            return latestRequestIds[key];
+        }
+        function isLatestRequest(key, id) {
+            return latestRequestIds[key] === id;
+        }
+
         function revenueTrendAnchor() {
             if (periodState.type === 'month') {
                 return { year: periodState.year, month: periodState.month };
@@ -3069,6 +3266,7 @@
         }
 
         async function loadRevenueTrendChart() {
+                const requestId = startRequest('loadRevenueTrendChart');
             if (!revenueChart) return;
             const anchor = revenueTrendAnchor();
 
@@ -3076,6 +3274,7 @@
                 const params = new URLSearchParams({ type: 'month', year: anchor.year, month: anchor.month, count: 12 });
                 const res = await fetch(`/api/quickbooks/ratios?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadRevenueTrendChart', requestId)) return;
 
                 const container = document.getElementById('revenueChart')?.closest('.chart-container');
 
@@ -3140,12 +3339,14 @@
         }
 
         async function loadExpenses() {
+                const requestId = startRequest('loadExpenses');
             const params = buildPeriodParams();
             params.set('includeMover', '1');
 
             try {
                 const res = await fetch(`/api/quickbooks/summary?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadExpenses', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -3261,6 +3462,7 @@
         }
 
         async function loadExpenseTrendChart() {
+                const requestId = startRequest('loadExpenseTrendChart');
             const canvas = document.getElementById('expenseTrendChart');
             if (!canvas) return;
             const anchor = revenueTrendAnchor();
@@ -3269,6 +3471,7 @@
                 const params = new URLSearchParams({ type: 'month', year: anchor.year, month: anchor.month, count: 12 });
                 const res = await fetch(`/api/quickbooks/ratios?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadExpenseTrendChart', requestId)) return;
 
                 const container = canvas.closest('.chart-container');
                 if (!data.connected) {
@@ -3517,6 +3720,7 @@
          * instant -- no reason to repeat it if nothing's changed).
          */
         async function loadFinancialPerformanceCharts(force = false) {
+                const requestId = startRequest('loadFinancialPerformanceCharts');
             const cacheKey = periodCacheKey();
             if (!force && financialChartsCacheKey === cacheKey) return;
 
@@ -3531,6 +3735,7 @@
 
                 const res = await fetch(`/api/quickbooks/ratios?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadFinancialPerformanceCharts', requestId)) return;
 
                 if (!data.connected) {
                     ['grossMarginChart', 'operatingMarginChart', 'netMarginChart', 'revenueGrowthChart', 'cashFlowMarginChart', 'roaChart', 'roeChart', 'currentRatioChart', 'debtEquityChart']
@@ -3818,7 +4023,7 @@
                 titleEl.textContent = translations[currentLanguage][key];
             }
             if (subtitleEl) {
-                subtitleEl.textContent = connectedCompanyName ? `for ${connectedCompanyName}` : '';
+                subtitleEl.textContent = connectedCompanyName ? tf('subtitle_for', { name: connectedCompanyName }) : '';
             }
         }
 
@@ -3898,7 +4103,25 @@
                 if (currentTab === 'financial') {
                     loadFinancialPerformanceCharts(true);
                 }
+                recolorChartInPlace(expenseBreakdownChart);
+                recolorChartInPlace(expenseTrendChart);
             }
+        }
+
+        // Chart.js bakes colors into each chart when it is drawn. The Cost Insights charts are drawn from data
+        // that is already on screen, so they are recolored in place rather than asking QuickBooks again.
+        function recolorChartInPlace(chart) {
+            if (!chart || !chart.options) return;
+            const { tickColor, gridColor } = getChartThemeColors();
+            const o = chart.options;
+            if (o.plugins && o.plugins.legend && o.plugins.legend.labels) o.plugins.legend.labels.color = tickColor;
+            ['x', 'y'].forEach((axis) => {
+                const scale = o.scales && o.scales[axis];
+                if (!scale) return;
+                if (scale.ticks) scale.ticks.color = tickColor;
+                if (scale.grid && scale.grid.display !== false) scale.grid.color = gridColor;
+            });
+            if (typeof chart.update === 'function') chart.update();
         }
 
         function toggleTheme() {
@@ -3927,6 +4150,20 @@
         /* ============================================================
            LANGUAGE (i18n)
            ============================================================ */
+        // Wording that code builds as data arrives: look the template up in the current language and fill in the blanks.
+        function tf(key, vars = {}) {
+            const dict = translations[currentLanguage] || translations.en;
+            const template = dict[key] !== undefined ? dict[key] : translations.en[key];
+            return String(template).replace(/\{(\w+)\}/g, (_, name) => (vars[name] !== undefined ? vars[name] : `{${name}}`));
+        }
+
+        // A hover text written by code is final: applyLanguage must not overwrite it with the page's built-in text.
+        function setTip(el, text) {
+            if (!el) return;
+            el.removeAttribute('data-i18n-tooltip');
+            el.setAttribute('data-tooltip', text);
+        }
+
         function applyLanguage(lang) {
             if (!translations[lang]) lang = 'en';
             currentLanguage = lang;
@@ -3959,10 +4196,28 @@
                 }
             });
 
+            // The hover text on every "i" icon and every status dot.
+            document.querySelectorAll('[data-i18n-tooltip]').forEach(el => {
+                const key = el.getAttribute('data-i18n-tooltip');
+                if (translations[lang][key] !== undefined) {
+                    el.setAttribute('data-tooltip', translations[lang][key]);
+                }
+            });
+
+            // The language switch in the sidebar: highlight the active language and say what a click does.
+            document.querySelectorAll('#langToggleBtn .lang-opt').forEach(opt => opt.classList.toggle('active', opt.getAttribute('data-lang') === lang));
+            const langBtn = document.getElementById('langToggleBtn');
+            if (langBtn) {
+                langBtn.title = translations[lang].lang_toggle_title;
+                langBtn.setAttribute('aria-label', translations[lang].lang_toggle_title);
+            }
+
             const sel = document.getElementById('languageSelect');
             if (sel) sel.value = lang;
 
             updatePageTitle(currentTab);
+            updateTopbarDate();
+            renderLastUpdated();
             recomputeThresholds();
             updateIntegrationBadges();
             updateTableNotes();
@@ -3970,8 +4225,24 @@
             localStorage.setItem('dashboardLanguage', lang);
         }
 
+        // A person changed the language: translate the page, then redraw so the wording that code builds
+        // from data (goal colors, hover texts, notes) comes out in the new language too. Tabs that were already
+        // loaded would otherwise keep the old wording, so their "already loaded" markers are cleared.
         function setLanguage(lang) {
             applyLanguage(lang);
+            financialChartsCacheKey = null; pipelineCacheKey = null; clientsCacheKey = null; teamOpsCacheKey = null;
+            refreshDashboard();
+            const reload = currentTab === 'financial' ? loadFinancialPerformanceCharts
+                : currentTab === 'expenses' ? loadExpenses
+                : currentTab === 'clients' ? loadClientIntelligence
+                : currentTab === 'pipeline' ? loadPipelineSales
+                : currentTab === 'team' ? loadTeamOperations
+                : null;
+            if (reload) reload(true);
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLanguage === 'es' ? 'en' : 'es');
         }
 
         /* ============================================================
@@ -4031,17 +4302,24 @@
 
         function setStatusColor(card, statusEl, colorClass, explanation) {
             if (statusEl) {
-                statusEl.classList.remove('green', 'yellow', 'red');
+                statusEl.classList.remove('green', 'yellow', 'red', 'neutral');
                 statusEl.classList.add(colorClass);
-                if (explanation) statusEl.setAttribute('data-tooltip', explanation);
+                if (explanation) setTip(statusEl, explanation);
             }
+        }
+
+        // What the Overview is currently showing, so every place that recolors the goal cards applies the
+        // same rule. Goals are MONTHLY, so they are compared only for a single completed month.
+        const overviewPeriodInfo = { isCurrentPeriod: null, inProgress: false, label: '' };
+        function goalsApplyToPeriod() {
+            return periodState.type === 'month' && overviewPeriodInfo.isCurrentPeriod === false;
         }
 
         function recomputeThresholds() {
             const t = translations[currentLanguage];
             const configs = [
-                { cardId: 'kpi-metric1', statusId: 'kpi-metric1-status', changeId: 'kpi-metric1-change', target: thresholdState.revenue, prefix: '$', suffix: 'K' },
-                { cardId: 'kpi-metric3', statusId: 'kpi-metric3-status', changeId: 'kpi-metric3-change', target: thresholdState.margin, prefix: '', suffix: '%' },
+                { cardId: 'kpi-metric1', statusId: 'kpi-metric1-status', changeId: 'kpi-metric1-change', target: thresholdState.revenue, prefix: '$', suffix: 'K', periodScoped: true },
+                { cardId: 'kpi-metric3', statusId: 'kpi-metric3-status', changeId: 'kpi-metric3-change', target: thresholdState.margin, prefix: '', suffix: '%', periodScoped: true },
                 { cardId: 'kpi-metric5', statusId: 'kpi-metric5-status', changeId: 'kpi-metric5-change', target: thresholdState.retention, prefix: '', suffix: '%' }
             ];
 
@@ -4057,7 +4335,18 @@
                 if (cfg.cardId === 'kpi-metric1') value = value / 1000;
                 const statusEl = document.getElementById(cfg.statusId);
                 const changeEl = document.getElementById(cfg.changeId);
-                if (isNaN(value) || !cfg.target) return;
+                if (isNaN(value)) return;
+                if (cfg.periodScoped && !goalsApplyToPeriod()) {
+                    // The month in progress (or a quarter, year or custom range) is not compared with a
+                    // monthly goal: grey, with the reason in the label.
+                    if (changeEl) {
+                        changeEl.textContent = overviewPeriodInfo.label;
+                        changeEl.classList.remove('positive', 'negative');
+                    }
+                    setStatusColor(card, statusEl, 'neutral', overviewPeriodInfo.inProgress ? tf('st_grey_progress') : tf('st_grey_monthly'));
+                    return;
+                }
+                if (!cfg.target) return;
 
                 const diffPct = ((value - cfg.target) / cfg.target) * 100;
                 const arrow = diffPct >= 0 ? '↑' : '↓';
@@ -4078,12 +4367,13 @@
                 const displayValue = `${cfg.prefix}${Math.round(value * 10) / 10}${cfg.suffix}`;
                 const displayTarget = `${cfg.prefix}${cfg.target}${cfg.suffix}`;
                 let explanation;
+                const goalVars = { value: displayValue, target: displayTarget };
                 if (colorClass === 'green') {
-                    explanation = `🟢 Green: ${displayValue} is at or above your ${displayTarget} target.`;
+                    explanation = tf('st_goal_green', goalVars);
                 } else if (colorClass === 'yellow') {
-                    explanation = `🟡 Yellow: ${displayValue} is below your ${displayTarget} target, but within 10%.`;
+                    explanation = tf('st_goal_yellow', goalVars);
                 } else {
-                    explanation = `🔴 Red: ${displayValue} is more than 10% below your ${displayTarget} target.`;
+                    explanation = tf('st_goal_red', goalVars);
                 }
                 setStatusColor(card, statusEl, colorClass, explanation);
             });
@@ -4199,12 +4489,16 @@
             });
         }
 
-        function updateLastUpdatedStamp() {
+        let lastUpdatedAt = null;
+        function renderLastUpdated() {
             const el = document.getElementById('lastUpdated');
-            if (!el) return;
-            const now = new Date();
-            const timeStr = now.toLocaleTimeString(currentLanguage === 'es' ? 'es-ES' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+            if (!el || !lastUpdatedAt) return;
+            const timeStr = lastUpdatedAt.toLocaleTimeString(currentLanguage === 'es' ? 'es-ES' : 'en-US', { hour: '2-digit', minute: '2-digit' });
             el.textContent = `• ${translations[currentLanguage].last_updated_label} ${timeStr}`;
+        }
+        function updateLastUpdatedStamp() {
+            lastUpdatedAt = new Date();
+            renderLastUpdated();
         }
 
         /* ============================================================
@@ -4291,13 +4585,22 @@
         // the top of the script, silently breaks the entire page for anyone
         // who used the dashboard before this update. Never trust localStorage
         // content blindly.
+        // The page opens on the last COMPLETED month, not the month in progress: a half-finished month
+        // always looks "behind" a full-month goal. (In January that is December of the previous year.)
+        const LAST_COMPLETED = (() => {
+            let year = CURRENT_YEAR;
+            let month = CURRENT_MONTH - 1;
+            if (month < 1) { month = 12; year -= 1; }
+            return { year, month, quarter: Math.floor((month - 1) / 3) + 1 };
+        })();
+
         function loadStoredPeriodState() {
-            // Always start on the current month, every login -- a
+            // Always start on the last completed month, every login -- a
             // stale period (e.g. still on "Year 2025" long after 2025
             // ended) was confusing and made the dashboard look broken.
             // Clear out any old saved value so it doesn't linger.
             localStorage.removeItem('wsfDashboardPeriod');
-            return { type: 'month', year: CURRENT_YEAR, month: CURRENT_MONTH, quarter: CURRENT_QUARTER };
+            return { type: 'month', year: LAST_COMPLETED.year, month: LAST_COMPLETED.month, quarter: LAST_COMPLETED.quarter };
         }
 
         let periodState = loadStoredPeriodState();
@@ -4854,11 +5157,13 @@
          * and intentionally does not change with period.
          */
         async function refreshQuickBooksData() {
+                const requestId = startRequest('refreshQuickBooksData');
             try {
                 const params = buildPeriodParams();
 
                 const res = await fetch(`/api/quickbooks/summary?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('refreshQuickBooksData', requestId)) return;
 
                 integrationState.qbo = !!data.connected;
                 qboLastFetchFailed = !!data.error;
@@ -4931,12 +5236,13 @@
                         const cashDisplay = formatK(data.cashBalance);
                         const cashTargetDisplay = formatK(cashTarget);
                         let cashExplanation;
+                        const cashVars = { value: cashDisplay, target: cashTargetDisplay };
                         if (cashColor === 'green') {
-                            cashExplanation = `🟢 Green: ${cashDisplay} is at or above your ${cashTargetDisplay} reserve target.`;
+                            cashExplanation = tf('st_cash_green', cashVars);
                         } else if (cashColor === 'yellow') {
-                            cashExplanation = `🟡 Yellow: ${cashDisplay} is below your ${cashTargetDisplay} reserve target, but within 30%.`;
+                            cashExplanation = tf('st_cash_yellow', cashVars);
                         } else {
-                            cashExplanation = `🔴 Red: ${cashDisplay} is more than 30% below your ${cashTargetDisplay} reserve target.`;
+                            cashExplanation = tf('st_cash_red', cashVars);
                         }
                         // A combined total across several accounts can look
                         // surprising (or land near/below zero) even when the
@@ -4950,45 +5256,35 @@
                                 const sign = a.balance < 0 ? '-' : '';
                                 return `${a.name}: ${sign}$${Math.abs(Math.round(a.balance)).toLocaleString()}`;
                             });
-                            cashExplanation += `\n\nAccounts:\n${lines.join('\n')}`;
+                            cashExplanation += `\n\n${tf('st_cash_accounts')}\n${lines.join('\n')}`;
                         }
                         if (cashStatusEl) {
-                            cashStatusEl.classList.remove('green', 'yellow', 'red');
+                            cashStatusEl.classList.remove('green', 'yellow', 'red', 'neutral');
                             cashStatusEl.classList.add(cashColor);
-                            cashStatusEl.setAttribute('data-tooltip', cashExplanation);
+                            setTip(cashStatusEl, cashExplanation);
                         }
                         if (cashChangeEl) {
-                            cashChangeEl.textContent = `vs. $${(cashTarget / 1000).toFixed(0)}K reserve target`;
+                            cashChangeEl.textContent = tf('st_cash_vs', { target: `$${(cashTarget / 1000).toFixed(0)}K` });
                             cashChangeEl.className = 'kpi-change';
                         }
                     } else {
                         setKpiNoData('kpi-metric4');
                     }
 
-                    // A "vs target" comparison only makes sense for the actual
-                    // current MONTH -- the $27K target baked into this dashboard
-                    // was defined as a monthly figure. Comparing a full quarter's
-                    // or year's revenue against a monthly target produces
-                    // nonsense percentages (this previously showed "+39532.5%
-                    // vs target" when viewing the current year -- not a real
-                    // number, just a monthly target divided into an annual one).
-                    if (periodState.type === 'month' && data.isCurrentPeriod) {
-                        recomputeThresholds();
-                    } else {
-                        const rangeLabel = hasRevenue
-                            ? formatPeriodRangeLabel(data.periodStart, data.periodEnd)
-                            : `No transactions · ${formatPeriodRangeLabel(data.periodStart, data.periodEnd)}`;
-                        const changeEl = document.getElementById('kpi-metric1-change');
-                        if (changeEl) {
-                            changeEl.textContent = rangeLabel;
-                            changeEl.className = 'kpi-change';
-                        }
-                        const marginChangeEl = document.getElementById('kpi-metric3-change');
-                        if (marginChangeEl) {
-                            marginChangeEl.textContent = rangeLabel;
-                            marginChangeEl.className = 'kpi-change';
-                        }
-                    }
+                    // A "vs target" comparison only makes sense for ONE COMPLETED month -- the goals baked into
+                    // this dashboard are monthly figures. A month still in progress would always look "behind",
+                    // and a quarter or year compared with a monthly goal gives nonsense percentages (it once
+                    // showed "+39532.5% vs target"). Those stay grey and the label says why;
+                    // recomputeThresholds() applies this rule everywhere it runs.
+                    const rangeLabel = hasRevenue
+                        ? formatPeriodRangeLabel(data.periodStart, data.periodEnd)
+                        : `No transactions · ${formatPeriodRangeLabel(data.periodStart, data.periodEnd)}`;
+                    overviewPeriodInfo.isCurrentPeriod = !!data.isCurrentPeriod;
+                    overviewPeriodInfo.inProgress = periodState.type === 'month' && !!data.isCurrentPeriod;
+                    overviewPeriodInfo.label = overviewPeriodInfo.inProgress
+                        ? `${translations[currentLanguage].label_month_in_progress} · ${rangeLabel}`
+                        : rangeLabel;
+                    recomputeThresholds();
                     clearDashboardIssue('qbo-disconnected');
                     clearDashboardIssue('qbo-fetch-failed');
                 } else if (!data.connected) {
@@ -5041,6 +5337,7 @@
          * than showing a fabricated number.
          */
         async function loadOverviewExtras() {
+                const requestId = startRequest('loadOverviewExtras');
             const params = buildPeriodParams();
             const qs = params.toString();
 
@@ -5049,6 +5346,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/clients?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadOverviewExtras', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5090,19 +5388,20 @@
                         const atRiskAlertThreshold = thresholdState.atRiskAlert ?? 1;
                         const isAlerting = data.atRiskClientCount >= atRiskAlertThreshold && atRiskAlertThreshold > 0;
                         const atRiskColor = isAlerting ? 'red' : (data.atRiskClientCount > 0 ? 'yellow' : 'green');
-                        if (el) { el.textContent = data.atRiskClientCount > 0 ? `Have an overdue balance (alert at ${atRiskAlertThreshold})` : 'None right now'; el.className = 'kpi-change'; }
+                        if (el) { el.textContent = data.atRiskClientCount > 0 ? tf('st_risk_note_some', { threshold: atRiskAlertThreshold }) : tf('st_risk_note_none'); el.className = 'kpi-change'; }
                         if (statusEl) {
-                            statusEl.classList.remove('green', 'yellow', 'red');
+                            statusEl.classList.remove('green', 'yellow', 'red', 'neutral');
                             statusEl.classList.add(atRiskColor);
                             let atRiskExplanation;
+                            const riskVars = { count: data.atRiskClientCount, threshold: atRiskAlertThreshold };
                             if (atRiskColor === 'green') {
-                                atRiskExplanation = `🟢 Green: no clients with an overdue balance right now.`;
+                                atRiskExplanation = tf('st_risk_green');
                             } else if (atRiskColor === 'yellow') {
-                                atRiskExplanation = `🟡 Yellow: ${data.atRiskClientCount} client(s) overdue, below your alert threshold of ${atRiskAlertThreshold}.`;
+                                atRiskExplanation = tf('st_risk_yellow', riskVars);
                             } else {
-                                atRiskExplanation = `🔴 Red: ${data.atRiskClientCount} client(s) overdue, at or above your alert threshold of ${atRiskAlertThreshold}.`;
+                                atRiskExplanation = tf('st_risk_red', riskVars);
                             }
-                            statusEl.setAttribute('data-tooltip', atRiskExplanation);
+                            setTip(statusEl, atRiskExplanation);
                         }
                     }
                 }
@@ -5114,6 +5413,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/team?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadOverviewExtras', requestId)) return;
                 if (data.connected && !data.error) {
                     periodTotalRevenue = data.totalRevenue ?? null;
                 }
@@ -5124,6 +5424,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/team-hours?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadOverviewExtras', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5152,6 +5453,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/pipeline?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadOverviewExtras', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5248,9 +5550,9 @@
             if (colorClass) {
                 const statusEl = document.getElementById(cardId + '-status');
                 if (statusEl) {
-                    statusEl.classList.remove('green', 'yellow', 'red');
+                    statusEl.classList.remove('green', 'yellow', 'red', 'neutral');
                     statusEl.classList.add(colorClass);
-                    if (statusExplanation) statusEl.setAttribute('data-tooltip', statusExplanation);
+                    if (statusExplanation) setTip(statusEl, statusExplanation);
                 }
             }
         }
@@ -5397,6 +5699,7 @@
         let pipelineCacheKey = null;
 
         async function loadPipelineSales(force = false) {
+                const requestId = startRequest('loadPipelineSales');
             const cacheKey = periodCacheKey();
             if (!force && pipelineCacheKey === cacheKey) return;
 
@@ -5407,6 +5710,7 @@
 
                 const res = await fetch(`/api/quickbooks/pipeline?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadPipelineSales', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5436,11 +5740,11 @@
                     const yoyColor = data.yoyChangePct >= 0 ? 'green' : 'red';
                     const arrow = data.yoyChangePct >= 0 ? '↑' : '↓';
                     const yoyExplanation = yoyColor === 'green'
-                        ? `🟢 Green: new clients this period are up ${Math.abs(data.yoyChangePct)}% vs. the same period last year.`
-                        : `🔴 Red: new clients this period are down ${Math.abs(data.yoyChangePct)}% vs. the same period last year.`;
-                    setKpiValueAndNote('ps-yoy-change', data.yoyChangePct, (v) => `${arrow} ${Math.abs(v)}%`, `vs. ${data.newClientCountPriorYear} same period last year`, yoyColor, yoyExplanation);
+                        ? tf('st_yoy_up', { pct: Math.abs(data.yoyChangePct) })
+                        : tf('st_yoy_down', { pct: Math.abs(data.yoyChangePct) });
+                    setKpiValueAndNote('ps-yoy-change', data.yoyChangePct, (v) => `${arrow} ${Math.abs(v)}%`, tf('st_yoy_note', { n: data.newClientCountPriorYear }), yoyColor, yoyExplanation);
                 } else {
-                    setKpiMessage('ps-yoy-change', 'No clients added in this period last year to compare');
+                    setKpiMessage('ps-yoy-change', tf('st_yoy_none'));
                 }
 
                 setKpiValueAndNote('ps-ytd', data.newClientsYtd, (v) => `${v}`, `Jan 1 – ${new Date().toLocaleDateString()}`, 'green');
@@ -5476,6 +5780,7 @@
         let clientsCacheKey = null;
 
         async function loadClientIntelligence(force = false) {
+                const requestId = startRequest('loadClientIntelligence');
             const cacheKey = periodCacheKey();
             if (!force && clientsCacheKey === cacheKey) return;
 
@@ -5486,6 +5791,7 @@
 
                 const res = await fetch(`/api/quickbooks/clients?${params.toString()}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadClientIntelligence', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5516,27 +5822,25 @@
                 if (data.topClientConcentration !== null && data.topClientConcentration !== undefined) {
                     const concentrationTarget = thresholdState.concentration || 60;
                     const concColor = data.topClientConcentration > concentrationTarget ? 'red' : (data.topClientConcentration > concentrationTarget - 20 ? 'yellow' : 'green');
-                    const concExplanation = concColor === 'green'
-                        ? `🟢 Green: your top 3 clients are ${data.topClientConcentration}% of revenue, well under your ${concentrationTarget}% alert level.`
-                        : concColor === 'yellow'
-                        ? `🟡 Yellow: your top 3 clients are ${data.topClientConcentration}% of revenue, approaching your ${concentrationTarget}% alert level.`
-                        : `🔴 Red: your top 3 clients are ${data.topClientConcentration}% of revenue, at or above your ${concentrationTarget}% alert level -- a real concentration risk.`;
-                    setKpiValueAndNote('ci-concentration', data.topClientConcentration, (v) => `${v}%`, `Top 3 clients' share of revenue (alert above ${concentrationTarget}%)`, concColor, concExplanation);
+                    const concVars = { pct: data.topClientConcentration, target: concentrationTarget };
+                    const concExplanation = concColor === 'green' ? tf('st_conc_green', concVars)
+                        : concColor === 'yellow' ? tf('st_conc_yellow', concVars)
+                        : tf('st_conc_red', concVars);
+                    setKpiValueAndNote('ci-concentration', data.topClientConcentration, (v) => `${v}%`, tf('st_conc_note', { target: concentrationTarget }), concColor, concExplanation);
                 } else {
-                    setKpiMessage('ci-concentration', 'No revenue this period');
+                    setKpiMessage('ci-concentration', tf('st_conc_norev'));
                 }
 
                 if (data.retentionRate !== null && data.retentionRate !== undefined) {
                     const target = thresholdState.retention || 95;
                     const retColor = data.retentionRate >= target ? 'green' : (data.retentionRate >= target - 15 ? 'yellow' : 'red');
-                    const retExplanation = retColor === 'green'
-                        ? `🟢 Green: ${data.retentionRate}% retention is at or above your ${target}% target.`
-                        : retColor === 'yellow'
-                        ? `🟡 Yellow: ${data.retentionRate}% retention is below your ${target}% target, but within 15 points.`
-                        : `🔴 Red: ${data.retentionRate}% retention is more than 15 points below your ${target}% target.`;
-                    setKpiValueAndNote('ci-retention', data.retentionRate, (v) => `${v}%`, `trailing 12 months (target ${target}%)`, retColor, retExplanation);
+                    const retVars = { pct: data.retentionRate, target };
+                    const retExplanation = retColor === 'green' ? tf('st_ret_green', retVars)
+                        : retColor === 'yellow' ? tf('st_ret_yellow', retVars)
+                        : tf('st_ret_red', retVars);
+                    setKpiValueAndNote('ci-retention', data.retentionRate, (v) => `${v}%`, tf('st_ret_note', { target }), retColor, retExplanation);
                 } else {
-                    setKpiMessage('ci-retention', 'No prior-year data to compare');
+                    setKpiMessage('ci-retention', tf('st_ret_none'));
                 }
 
                 const topBody = document.getElementById('topClientsTableBody');
@@ -5791,6 +6095,7 @@
         }
 
         async function loadTeamOperations(force = false) {
+                const requestId = startRequest('loadTeamOperations');
             const cacheKey = periodCacheKey();
             if (!force && teamOpsCacheKey === cacheKey) return;
 
@@ -5807,6 +6112,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/team?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadTeamOperations', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5845,6 +6151,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/clients?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadTeamOperations', requestId)) return;
                 if (data.connected && !data.error) {
                     allClientRevenue = data.allClientRevenue || [];
                     allCustomers = data.allCustomers || [];
@@ -5860,6 +6167,7 @@
             try {
                 const res = await fetch(`/api/quickbooks/team-hours?${qs}`);
                 const data = await res.json();
+                if (!isLatestRequest('loadTeamOperations', requestId)) return;
 
                 if (!data.connected) {
                     const msg = data.error === 'reauth_required'
@@ -5960,12 +6268,11 @@
                         const billablePct = Math.round((totalBillableHours / data.totalHours) * 1000) / 10;
                         const billableTarget = thresholdState.billable || 70;
                         const billableColor = billablePct >= billableTarget ? 'green' : (billablePct >= billableTarget - 20 ? 'yellow' : 'red');
-                        const billableExplanation = billableColor === 'green'
-                            ? `🟢 Green: ${billablePct}% client hours is at or above your ${billableTarget}% target.`
-                            : billableColor === 'yellow'
-                            ? `🟡 Yellow: ${billablePct}% client hours is below your ${billableTarget}% target, but within 20 points.`
-                            : `🔴 Red: ${billablePct}% client hours is more than 20 points below your ${billableTarget}% target.`;
-                        setKpiValueAndNote('to-billable-pct', billablePct, (v) => `${v}%`, `${totalBillableHours.toLocaleString()} of ${data.totalHours.toLocaleString()} hrs (target ${billableTarget}%)`, billableColor, billableExplanation);
+                        const hoursVars = { pct: billablePct, target: billableTarget };
+                        const billableExplanation = billableColor === 'green' ? tf('st_hours_green', hoursVars)
+                            : billableColor === 'yellow' ? tf('st_hours_yellow', hoursVars)
+                            : tf('st_hours_red', hoursVars);
+                        setKpiValueAndNote('to-billable-pct', billablePct, (v) => `${v}%`, tf('st_hours_note', { billable: totalBillableHours.toLocaleString(), total: data.totalHours.toLocaleString(), target: billableTarget }), billableColor, billableExplanation);
                     } else {
                         setKpiMessage('to-billable-pct', 'No hours logged this period');
                     }
@@ -5984,7 +6291,7 @@
          * OAuth callback redirect), shows a one-time banner, then cleans the
          * URL so refreshing the page doesn't re-show it.
          */
-        function showToastBanner(message, kind) {
+        function showToastBanner(message, kind, ms = 6000) {
             const banner = document.createElement('div');
             banner.style.cssText = 'position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:3000;padding:12px 20px;border-radius:8px;font-size:14px;font-family:Georgia,serif;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
             if (kind === 'success') {
@@ -5999,7 +6306,7 @@
             }
             banner.textContent = message;
             document.body.appendChild(banner);
-            setTimeout(() => banner.remove(), 6000);
+            setTimeout(() => banner.remove(), ms);
         }
 
         function handleQboRedirectParams() {
@@ -6012,7 +6319,12 @@
             const qbtimeError = params.get('qbtime_error');
 
             if (qboConnected) showToastBanner('QuickBooks connected successfully.', 'success');
-            else if (qboDisconnected) showToastBanner('QuickBooks disconnected.', 'neutral');
+            else if (qboDisconnected) {
+                const revoked = params.get('revoked');
+                if (revoked === '1') showToastBanner('QuickBooks disconnected, and its permission was cancelled at Intuit.', 'success');
+                else if (revoked === '0') showToastBanner('QuickBooks is disconnected here, but Intuit did not confirm cancelling the permission. To remove it completely, open your Intuit account, go to connected apps, and remove this app.', 'error', 15000);
+                else showToastBanner('QuickBooks disconnected.', 'neutral');
+            }
             else if (qboError) showToastBanner('QuickBooks connection failed (' + qboError + '). Please try again.', 'error');
 
             if (qbtimeConnected) showToastBanner('QuickBooks Time connected successfully.', 'success');
@@ -6021,7 +6333,7 @@
 
             if (!qboConnected && !qboDisconnected && !qboError && !qbtimeConnected && !qbtimeDisconnected && !qbtimeError) return;
 
-            ['qbo_connected', 'qbo_disconnected', 'qbo_error', 'qbtime_connected', 'qbtime_disconnected', 'qbtime_error']
+            ['qbo_connected', 'qbo_disconnected', 'revoked', 'qbo_error', 'qbtime_connected', 'qbtime_disconnected', 'qbtime_error']
                 .forEach((key) => params.delete(key));
             const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
             window.history.replaceState({}, '', newUrl);
